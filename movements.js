@@ -70,9 +70,9 @@ window.MOVEMENTS = [
     "level": "Beginner",
     "works": "Full body warmup, calves, shoulders",
     "video": {
-      "url": "https://www.youtube.com/watch?v=uLVt6u15L98",
-      "label": "How to do a Jumping Jack | Proper Form & Technique | NASM",
-      "source": "NASM / National Academy of Sports Medicine"
+      "url": "https://www.youtube.com/watch?v=Kr3c7NEX14Y",
+      "label": "Side Straddle Hop",
+      "source": "F3 Vexicon"
     },
     "steps": [
       "Start standing tall, feet together, hands at your sides.",
@@ -130,9 +130,9 @@ window.MOVEMENTS = [
     "level": "Advanced",
     "works": "Full body, chest, legs, core",
     "video": {
-      "url": "https://www.youtube.com/watch?v=De_giWQnJr0",
-      "label": "Burpee workout, proper form",
-      "source": "YouTube"
+      "url": "https://www.youtube.com/watch?v=NEftzEpvkrA",
+      "label": "Burpee",
+      "source": "F3 Radar"
     },
     "steps": [
       "From standing, squat down and put both hands flat on the ground in front of your feet.",
@@ -220,9 +220,9 @@ window.MOVEMENTS = [
     "level": "Intermediate",
     "works": "Shoulders, triceps, upper chest",
     "video": {
-      "url": "https://www.boxrox.com/pike-push-up-a-complete-guide/",
-      "label": "Pike push-up, a complete guide",
-      "source": "BOXROX"
+      "url": "https://www.youtube.com/watch?v=KwJPq0SP9sQ",
+      "label": "Carolina Dry Docks",
+      "source": "F3 Vexicon"
     },
     "steps": [
       "From high plank, walk your feet toward your hands and pike your hips up high, like an upside down V.",
@@ -250,9 +250,9 @@ window.MOVEMENTS = [
     "level": "Intermediate",
     "works": "Lower abs, hip flexors, quads",
     "video": {
-      "url": "https://impossiblefitness.com/movements/flutter-kicks/",
-      "label": "Flutter kicks, how to do it right",
-      "source": "Impossible Fitness"
+      "url": "https://www.youtube.com/watch?v=oB3f8Bh__Pg",
+      "label": "Flutter Kicks",
+      "source": "F3 Vexicon"
     },
     "steps": [
       "Lie on your back, hands tucked under your butt, head and shoulders up off the ground.",
@@ -273,52 +273,52 @@ window.MOVEMENTS = [
   {
     "id": "big-boy-situp",
     "name": "Big Boy Sit-up",
-    "aka": "Full sit-up. All the way up, shoulders past your hips.",
+    "aka": "Full sit-up in cadence. Arms overhead on the ground, sit all the way up to your knees.",
     "img": "img/big-boy-situp.webp",
     "alt": "Big Boy Sit-up: lying back and sitting all the way up",
     "body": "Core",
     "level": "Beginner",
     "works": "Abs, hip flexors",
     "video": {
-      "url": "https://barbell-logic.com/how-to-sit-up-gym-shorts/",
-      "label": "How to sit-up, Gym Shorts",
-      "source": "Barbell Logic"
+      "url": "https://youtu.be/_WZWdDRYcSs",
+      "label": "WWII Sit-up (Big Boy Sit-up)",
+      "source": "F3 Vexicon"
     },
     "steps": [
-      "Lie on your back, knees bent, feet flat, anchored by a partner or on their own.",
-      "Arms crossed on your chest or hands behind your head, elbows wide.",
-      "Sit all the way up until your shoulders pass your hips and your chest comes to your thighs.",
-      "Lower back down with control until your shoulder blades touch. That is one."
+      "Lie on your back, knees bent, feet flat, arms extended overhead on the ground.",
+      "Count 1: sit all the way up, bringing your arms forward to your knees.",
+      "Count 2: lower back down with control until your arms are extended overhead on the ground again.",
+      "Counts 3 and 4 repeat counts 1 and 2. That is one rep."
     ],
     "checks": [
       "You sit all the way up, a crunch is not a Big Boy.",
+      "Arms start and finish extended overhead on the ground.",
       "Feet stay down, no lifting or rocking to get up.",
       "Lower down with control, do not flop back.",
-      "Shoulder blades touch the ground at the bottom of every rep.",
       "Breathing stays steady, out on the way up."
     ],
-    "easier": "Cross your arms and reach them forward as you sit up, shorten the range, or anchor your feet.",
-    "harder": "Hands behind your head the whole set, or hold the top for a 2 count before lowering."
+    "easier": "Anchor your feet under a partner or a curb, or shorten the range.",
+    "harder": "Hold the top for a 2 count before lowering, or slow the cadence down."
   },
   {
     "id": "imperial-squat-walker",
     "name": "Imperial Squat Walker",
-    "aka": "Hands behind your head. Knee to opposite elbow, squat, then opposite knee to opposite elbow.",
+    "aka": "Hands on your head. Squat, stand and drive a knee to the opposite elbow, squat, other knee to the other elbow.",
     "img": "img/imperial-squat-walker.webp",
-    "alt": "Imperial Squat Walker: standing with hands behind his head, right knee crunched up to left elbow, deep wide squat, and left knee crunched up to right elbow, front view",
+    "alt": "Imperial Squat Walker: hands on head, squatting and driving a knee toward the opposite elbow, front view",
     "body": "Legs",
     "level": "Intermediate",
     "works": "Quads, glutes, hamstrings, core",
     "video": {
-      "url": "https://www.youtube.com/watch?v=Jew4THowGWs",
+      "url": "https://www.youtube.com/watch?v=gCunrlg2YQY",
       "label": "Imperial Squat Walker",
-      "source": "YouTube"
+      "source": "F3 Vexicon"
     },
     "steps": [
-      "Start standing tall, feet shoulder width, hands clasped behind your head.",
-      "Crunch your right knee up to your left elbow, turning your torso a little to meet it, then set that foot back down.",
-      "Drop straight into a deep wide squat, hips below your knees, chest tall, heels flat, hands still behind your head.",
-      "Stand back up and crunch your left knee up to your right elbow. Knee to opposite elbow, squat, opposite knee to opposite elbow is the sequence. Keep alternating on the count the Q calls."
+      "Stand tall, feet shoulder width, hands clasped on your head.",
+      "Count 1: drop into a deep squat, hips below your knees, chest tall, heels flat.",
+      "Count 2: stand up and drive your right knee up to your left elbow.",
+      "Count 3: squat again. Count 4: stand up and drive your left knee to your right elbow. That is one rep."
     ],
     "checks": [
       "Hands stay clasped behind your head the whole time.",
@@ -333,7 +333,7 @@ window.MOVEMENTS = [
   {
     "id": "monkey-humper",
     "name": "Monkey Humper",
-    "aka": "Grab your ankles, squat low, humper up and down.",
+    "aka": "Grab the inside of your ankles and pump a half squat.",
     "img": "img/monkey-humper.webp",
     "alt": "Monkey Humper: bent over holding his ankles in a low squat, side view",
     "body": "Legs",
@@ -345,19 +345,19 @@ window.MOVEMENTS = [
       "source": "F3 Conejo on Instagram"
     },
     "steps": [
-      "Feet shoulder width. Bend over and grab your ankles, or your shins if you cannot reach, and keep that grip.",
-      "Squat down low, hips dropping toward your heels, head up.",
-      "Raise your hips up partway, like the top half of a squat, without letting go of your ankles.",
-      "Drop back down low. Up and down on the count is the rep, your hands never let go."
+      "Feet about shoulder width. Bend over and grab the inside of your ankles, and keep that grip.",
+      "Bend your knees and drop your hips into a half squat, head up.",
+      "Raise your hips back up partway without letting go of your ankles.",
+      "Pump up and down on the count. Your hands never let go."
     ],
     "checks": [
-      "Hands keep their grip on your ankles the whole set.",
-      "Hips move up and down, you do not stand all the way up.",
+      "Hands keep their grip on the inside of your ankles the whole set.",
+      "The range is a half squat, you do not stand all the way up.",
       "Head and chest stay up, not folded to the ground.",
       "Feet stay flat, heels down.",
       "Knees track out over your toes as you drop."
     ],
     "easier": "Grip your shins or calves instead of your ankles, and shorten how far your hips travel.",
-    "harder": "Slow the cadence down and sit deeper at the bottom of every rep."
+    "harder": "Slow the cadence down and hold the bottom of the half squat."
   }
 ];

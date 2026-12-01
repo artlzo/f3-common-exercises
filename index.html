@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>F3 Movements</title>
+<title>F3 Common Exercises</title>
 <meta name="description" content="The exercises called in the gloom, with steps, form checks, and ways to scale each one." />
-<meta property="og:title" content="F3 Movements" />
+<meta property="og:title" content="F3 Common Exercises" />
 <meta property="og:description" content="The exercises called in the gloom, with steps, form checks, and ways to scale each one." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#0c0a09" />
@@ -214,14 +214,14 @@
   <!-- BROWSE -->
   <div class="browse" id="browseView">
     <header class="top">
-      <h1>F3 Movements</h1>
+      <h1>F3 Common Exercises</h1>
       <p>The exercises called in the gloom, with steps, form checks, and ways to scale each one.</p>
     </header>
 
     <div class="searchbar">
       <div class="searchbox">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="searchInput" type="search" placeholder="Search movements" aria-label="Search movements" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Search exercises" aria-label="Search exercises" autocomplete="off">
         <button class="clearbtn" id="clearBtn" aria-label="Clear search">&times;</button>
       </div>
       <select class="filter-select" id="bodyFilter" aria-label="Filter by body part">
@@ -329,7 +329,7 @@ function openDetail(id){
   var relHtml = related.map(function(r){ return '<button class="rel" data-rel="'+r.id+'"><div class="relimg"><img src="'+r.img+'" alt="'+r.alt+'"></div><b>'+r.name+'</b></button>'; }).join("");
   var videoHtml = m.video ? '<a class="videobtn" href="'+m.video.url+'" target="_blank" rel="noopener" aria-label="Watch: '+m.video.label+' on '+m.video.source+' (opens in a new tab)"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .8.9 1.3 1.6.9l8-5.2c.6-.4.6-1.4 0-1.8l-8-5.2c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg></span><span class="vtext"><span class="vlabel">'+m.video.label+'</span><span class="vsource">'+m.video.source+'</span></span></a>' : '';
   detailView.innerHTML =
-    '<button class="backbtn" id="backBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All movements</button>' +
+    '<button class="backbtn" id="backBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All exercises</button>' +
     '<div class="dimg"><img src="'+m.img+'" alt="'+m.alt+'"></div>' +
     '<div class="dhead"><h2>'+m.name+'</h2><p class="aka">'+m.aka+'</p>' +
     '<div class="cardmeta"><span class="tag dark">'+m.body+'</span><span class="tag">'+m.level+'</span><span class="tag">'+m.works+'</span></div>' +
@@ -342,7 +342,7 @@ function openDetail(id){
       '<div class="box"><h4>Make it easier</h4><p>'+m.easier+'</p></div>' +
       '<div class="box"><h4>Make it harder</h4><p>'+m.harder+'</p></div>' +
     '</div></div>' +
-    '<div class="section"><h3>More movements</h3><div class="related">'+relHtml+'</div></div>';
+    '<div class="section"><h3>More exercises</h3><div class="related">'+relHtml+'</div></div>';
 
   browseView.className = "browse hide";
   detailView.className = "detail show";
