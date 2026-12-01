@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>F3 Movements</title>
+<meta name="description" content="The exercises called in the gloom, with steps, form checks, and ways to scale each one." />
+<meta property="og:title" content="F3 Movements" />
+<meta property="og:description" content="The exercises called in the gloom, with steps, form checks, and ways to scale each one." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#0c0a09" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html{box-sizing:border-box}
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--bg);color:var(--body);font-family:Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit}
+  button{cursor:pointer;min-height:44px}
+  img{display:block;max-width:100%}
+  a{-webkit-tap-highlight-color:transparent}
+  /* Colors: Tailwind stone scale (50-950) */
+  html{
+    --c50:#fafaf9;--c100:#f5f5f4;--c200:#e7e5e4;--c300:#d6d3d1;--c400:#a8a29e;--c500:#78716c;
+    --c600:#57534e;--c700:#44403c;--c800:#292524;--c900:#1c1917;--c950:#0c0a09;--c950-rgb:12,10,9;--c50-rgb:250,250,249;
+  }
+
+  :root{
+    --bg:var(--c50);--surface:#ffffff;--ink:var(--c950);--body:var(--c600);--muted:var(--c500);--faint:var(--c400);
+    --line:var(--c200);--line2:var(--c300);--soft:var(--c100);--tagbg:var(--c100);--hairline:var(--c100);
+    --control-bg:#ffffff;--control-border:var(--c300);--search-border:var(--c300);
+    --banner-bg:var(--c100);--banner-ink:var(--c950);--banner-sub:var(--c600);
+    --mega-solid:var(--c200);--bg-rgb:var(--c50-rgb);
+    --shadow:none;--well:#ffffff
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:var(--c950);--surface:var(--c900);--ink:var(--c50);--body:var(--c300);--muted:var(--c400);--faint:var(--c500);
+      --line:var(--c800);--line2:var(--c700);--soft:var(--c800);--tagbg:var(--c800);--hairline:var(--c800);
+      --control-bg:var(--c900);--control-border:var(--c700);--search-border:var(--c700);
+      --banner-bg:var(--c900);--banner-ink:var(--c50);--banner-sub:var(--c400);
+      --mega-solid:var(--c900);--bg-rgb:var(--c950-rgb);
+      --shadow:0 1px 0 rgba(255,255,255,.03) inset;--well:#ffffff
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:var(--c950);--surface:var(--c900);--ink:var(--c50);--body:var(--c300);--muted:var(--c400);--faint:var(--c500);
+    --line:var(--c800);--line2:var(--c700);--soft:var(--c800);--tagbg:var(--c800);--hairline:var(--c800);
+    --control-bg:var(--c900);--control-border:var(--c700);--search-border:var(--c700);
+    --banner-bg:var(--c900);--banner-ink:var(--c50);--banner-sub:var(--c400);
+    --mega-solid:var(--c900);--bg-rgb:var(--c950-rgb);
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset;--well:#ffffff
+  }
+
+  /* Hero: centered */
+  .top{text-align:center;padding:56px 0 36px}
+
+  /* Entrance motion: movement cards only. One subtle fade and small rise, once.
+     Hero, banner and detail view never animate. */
+  @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .card{animation:cardIn .45s ease-out both;animation-delay:calc(var(--i,0)*45ms)}
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none}
+  }
+
+  /* New here banner: full width, gray, flush to the top, exactly 40px tall */
+  .banner{background:var(--banner-bg);height:40px}
+  .banner-in{max-width:1080px;margin:0 auto;padding:0 20px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .banner p{margin:0;font-size:13.5px;line-height:1.4;color:var(--banner-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .banner p b{color:var(--banner-ink);font-weight:700}
+  @media(max-width:640px){.banner-desc{display:none}}
+  .banner a{display:inline-flex;align-items:center;gap:6px;color:var(--banner-ink);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap;min-height:32px;padding:6px 12px;flex:none}
+  .banner a:hover{text-decoration:underline}
+  .banner a .arr{font-weight:400}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+  /* Header: static, no badge. Just the title and intro, on the page background. */
+  .top h1{font-size:clamp(48px,8vw,72px);line-height:.95;letter-spacing:-.035em;color:var(--ink);font-weight:800;margin:0 0 10px}
+  .top p{font-size:17px;line-height:1.55;margin:0 auto;max-width:34em}
+
+  footer a{color:var(--ink);font-weight:600;padding:2px 4px}
+  .footrow{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+  .footrow p{margin:0;max-width:52em}
+  /* Small, quiet icon-only theme toggle, sitting by the footer */
+  .theme-icon-btn{flex:none;width:36px;height:36px;min-height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px}
+  .theme-icon-btn:hover{color:var(--ink);border-color:var(--muted)}
+  .theme-icon-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .theme-icon-btn svg{width:17px;height:17px;display:block}
+  .theme-icon-btn .icon-sun{display:none}
+  html[data-theme="dark"] .theme-icon-btn .icon-sun{display:block}
+  @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .theme-icon-btn .icon-sun{display:block}html:not([data-theme="light"]) .theme-icon-btn .icon-moon{display:none}}
+  html[data-theme="dark"] .theme-icon-btn .icon-moon{display:none}
+
+  /* Search and filters: every control exactly 48px tall, one line on desktop.
+     No bar background of its own: the row sits directly on the one page
+     background, so there is a single color behind the search and the filters,
+     and every control shares the same control background. */
+  .searchbar{background:transparent;padding:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  @media(min-width:900px){.searchbar{flex-wrap:nowrap}}
+  .searchbox{flex:1 1 200px;min-width:0;height:48px;display:flex;align-items:center;gap:10px;border:1px solid var(--search-border);border-radius:999px;padding:0 8px 0 16px;background:var(--control-bg);color:var(--ink);box-shadow:var(--shadow)}
+  .searchbox svg{flex:none;color:var(--muted)}
+  .searchbox input{flex:1;min-width:0;border:0;outline:0;padding:0;font-size:16px;color:var(--ink);background:transparent;height:46px;line-height:46px}
+  .searchbox input::placeholder{color:var(--faint)}
+  .clearbtn{border:0;background:var(--soft);color:var(--ink);border-radius:999px;width:32px;height:32px;min-height:32px;display:none;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:none}
+  .clearbtn.show{display:flex}
+  .filter-select{flex:0 1 auto;height:48px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--ink);border-radius:999px;padding:0 34px 0 16px;font-size:14.5px;font-weight:500;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2371717a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;box-shadow:var(--shadow)}
+  .filter-select:focus-visible,.searchbox:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+  /* Below desktop the search takes its own row, then the two filters share one aligned row */
+  @media(max-width:899px){
+    .searchbox{flex:1 1 100%}
+    .filter-select{flex:1 1 0;min-width:0}
+  }
+
+  .resultline{font-size:14px;color:var(--muted);margin:16px 0 14px}
+  .resultline b{color:var(--ink);font-weight:600}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:left;padding:0;overflow:hidden;width:100%;height:100%;display:flex;flex-direction:column}
+  .card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .cardimg{background:var(--well);height:200px;flex:none;display:flex;align-items:center;justify-content:center;padding:16px 16px 8px}
+  .cardimg img{width:100%;height:100%;object-fit:contain}
+  .cardbody{padding:8px 16px 16px;display:flex;flex-direction:column;flex:1}
+  .cardname{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
+  .cardaka{font-size:14px;color:var(--muted);margin:0;line-height:1.4}
+  .cardmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:12px}
+  .tag{font-size:12.5px;font-weight:500;color:var(--body);background:var(--tagbg);border-radius:999px;padding:5px 10px}
+  .tag.dark{background:var(--ink);color:var(--bg)}
+  .empty{border:1px dashed var(--line2);border-radius:20px;padding:44px 24px;text-align:center;display:none}
+  .empty.show{display:block}
+  .empty h2{color:var(--ink);font-size:22px;margin:0 0 8px}
+  .empty p{margin:0 auto;max-width:32em;line-height:1.55}
+
+  /* Detail */
+  .detail{display:none}
+  .detail.show{display:block}
+  .browse.hide{display:none}
+  .backbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px;margin:22px 0 8px}
+  .dimg{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;background:var(--well)}
+  .dimg img{width:100%;max-height:440px;object-fit:contain}
+  .dhead{padding:24px 0 0}
+  .dhead .cardmeta{margin-top:0;padding-top:0}
+  .dhead h2{font-size:38px;line-height:1.05;letter-spacing:-.03em;color:var(--ink);font-weight:800;margin:0 0 8px}
+  .dhead .aka{font-size:17px;margin:0 0 16px;line-height:1.5}
+  .videobtn{display:inline-flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:8px 18px 8px 8px;text-decoration:none;margin-top:32px;max-width:100%}
+  .videobtn:hover{border-color:var(--ink)}
+  .videobtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .videobtn .play{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .videobtn .play svg{width:15px;height:15px;display:block;margin-left:2px}
+  .videobtn .vtext{display:flex;align-items:baseline;gap:8px;min-width:0;text-align:left}
+  .videobtn .vlabel{font-weight:600;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .videobtn .vsource{font-weight:500;color:var(--muted);font-size:13.5px;line-height:1.3;white-space:nowrap;flex:none}
+  .section{margin-top:32px}
+  .section h3{font-size:22px;color:var(--ink);letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .steps li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--hairline);font-size:16px;line-height:24px;align-items:flex-start}
+  .steps li:last-child{border-bottom:0}
+  .stepn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1;margin:0}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{display:flex;gap:12px;font-size:16px;line-height:24px;align-items:flex-start}
+  .check{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1;margin:0}
+  .check svg{width:14px;height:14px;display:block}
+  .twocol{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){.twocol{grid-template-columns:1fr 1fr}}
+  .box{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+  .box h4{color:var(--ink);font-size:16px;margin:0 0 8px}
+  .box p{font-size:15px;line-height:1.6;margin:0}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:720px){.related{grid-template-columns:1fr 1fr 1fr}}
+  .rel{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px;text-align:left;display:flex;flex-direction:column;height:100%}
+  .rel .relimg{background:var(--well);border-radius:10px;height:110px;flex:none;display:flex;align-items:center;justify-content:center}
+  .rel img{width:100%;height:100%;object-fit:contain}
+  .rel b{display:block;color:var(--ink);font-size:16px;padding:10px 6px 4px;line-height:1.25}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+  /* Huge SYITD footer: display type in Black Ops One spanning the full
+     content width, edge to edge, in the style of the interfaces.dev footer.
+     The letters are one solid Tailwind zinc (zinc-800 in dark mode), no
+     gradient in the fill and no cropping: the SVG viewBox contains the
+     whole glyph height. A separate soft overlay in the page background
+     color fades only the bottom of the letters into the background. */
+  .megafoot{max-width:1080px;margin:0 auto;padding:56px 20px 0;user-select:none}
+  .megafoot .syitdwrap{position:relative;overflow:hidden}
+  /* Shifted down 10px so the letters sit slightly hidden at the bottom edge */
+  .megafoot .syitd{display:block;width:100%;height:auto;transform:translateY(10px)}
+  .megafoot .syitd text{font-family:"Black Ops One",Inter,sans-serif;font-weight:400;fill:var(--mega-solid)}
+  /* Soft overlay only: the letters stay solid zinc for their top two thirds,
+     then a zinc-950 overlay (the page background color, alpha ramped, never
+     black) dissolves just the bottom of the letters into the background. */
+  .megafoot .syitdwrap::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 58%,rgba(var(--bg-rgb),.38) 80%,rgba(var(--bg-rgb),1) 99%);pointer-events:none}
+</style>
+</head>
+<body>
+
+  <!-- NEW HERE BANNER -->
+  <div class="banner">
+    <div class="banner-in">
+      <p><b>New here?</b><span class="banner-desc"> F3 is a free, peer led workout group for men. Workouts are outdoors, rain or shine, and always free.</span></p>
+      <a href="https://f3nation.com/" target="_blank" rel="noopener">Visit the site <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+
+<div class="wrap">
+
+  <!-- BROWSE -->
+  <div class="browse" id="browseView">
+    <header class="top">
+      <h1>F3 Movements</h1>
+      <p>The exercises called in the gloom, with steps, form checks, and ways to scale each one.</p>
+    </header>
+
+    <div class="searchbar">
+      <div class="searchbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Search movements" aria-label="Search movements" autocomplete="off">
+        <button class="clearbtn" id="clearBtn" aria-label="Clear search">&times;</button>
+      </div>
+      <select class="filter-select" id="bodyFilter" aria-label="Filter by body part">
+        <option value="">All body parts</option>
+        <option value="Chest">Chest</option>
+        <option value="Legs">Legs</option>
+        <option value="Core">Core</option>
+        <option value="Full body">Full body</option>
+      </select>
+      <select class="filter-select" id="levelFilter" aria-label="Filter by level">
+        <option value="">All levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+    </div>
+
+    <p class="resultline" id="resultLine"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState">
+      <h2>No matches</h2>
+      <p>Try a shorter word like merkin, burpee, or squat, or clear the search and filters.</p>
+    </div>
+
+    <footer>
+      <div class="footrow">
+        <p>Names follow the <a href="https://f3nation.com/exicon" target="_blank" rel="noopener">F3 Exicon</a>. Find a workout near you at <a href="https://f3nation.com/" target="_blank" rel="noopener">f3nation.com</a>.</p>
+        <button class="theme-icon-btn" id="themeBtn" aria-pressed="true" aria-label="Switch to light mode" title="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 0 1 10.8 4 8.5 8.5 0 1 0 20 13.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DETAIL -->
+  <div class="detail" id="detailView" aria-live="polite"></div>
+
+</div>
+
+  <!-- HUGE SYITD FOOTER -->
+  <div class="megafoot" aria-hidden="true"><div class="syitdwrap"><svg class="syitd" viewBox="0 0 1000 192" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="0" y="180" font-size="238" textLength="1000" lengthAdjust="spacingAndGlyphs">SYITD</text></svg></div></div>
+
+
+
+<script src="movements.js"></script>
+<script>
+var MOVEMENTS = window.MOVEMENTS;
+
+var query = "";
+var bodyFilter = "";
+var levelFilter = "";
+var currentId = null;
+
+var grid = document.getElementById("grid");
+var resultLine = document.getElementById("resultLine");
+var emptyState = document.getElementById("emptyState");
+var searchInput = document.getElementById("searchInput");
+var clearBtn = document.getElementById("clearBtn");
+var bodySelect = document.getElementById("bodyFilter");
+var levelSelect = document.getElementById("levelFilter");
+var browseView = document.getElementById("browseView");
+var detailView = document.getElementById("detailView");
+
+function filtered(){
+  return MOVEMENTS.filter(function(m){
+    var q = query.trim().toLowerCase();
+    var matchesQ = !q || (m.name+" "+m.aka+" "+m.works+" "+m.body+" "+m.level).toLowerCase().indexOf(q) > -1;
+    var matchesBody = !bodyFilter || m.body === bodyFilter;
+    var matchesLevel = !levelFilter || m.level === levelFilter;
+    return matchesQ && matchesBody && matchesLevel;
+  });
+}
+function renderGrid(){
+  var list = filtered();
+  grid.innerHTML = "";
+  list.forEach(function(m, i){
+    var card = document.createElement("button");
+    card.className = "card";
+    card.style.setProperty("--i", Math.min(i, 11));
+    card.setAttribute("aria-label", "View " + m.name);
+    card.innerHTML = '<div class="cardimg"><img src="'+m.img+'" alt="'+m.alt+'"></div>' +
+      '<div class="cardbody"><p class="cardname">'+m.name+'</p><p class="cardaka">'+m.aka+'</p>' +
+      '<div class="cardmeta"><span class="tag">'+m.level+'</span><span class="tag">'+m.works+'</span></div></div>';
+    card.addEventListener("click", function(){ openDetail(m.id); });
+    grid.appendChild(card);
+  });
+  var suffix = "";
+  if(query.trim()) suffix += " for \u201C" + query.trim() + "\u201D";
+  if(bodyFilter) suffix += (suffix ? " \u00B7 " : ", ") + bodyFilter;
+  if(levelFilter) suffix += (suffix ? " \u00B7 " : ", ") + levelFilter;
+  resultLine.innerHTML = "Showing <b>" + list.length + "</b> of " + MOVEMENTS.length + suffix;
+  emptyState.className = "empty" + (list.length===0 ? " show" : "");
+}
+function openDetail(id){
+  var m = null;
+  MOVEMENTS.forEach(function(x){ if(x.id===id) m=x; });
+  if(!m) return;
+  currentId = id;
+  var stepsHtml = m.steps.map(function(s,i){ return '<li><span class="stepn">'+(i+1)+'</span><span>'+s+'</span></li>'; }).join("");
+  var checksHtml = m.checks.map(function(c){ return '<li><span class="check"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>'+c+'</span></li>'; }).join("");
+  var idx = MOVEMENTS.indexOf(m);
+  var related = [];
+  for(var k=1;k<=3;k++){ related.push(MOVEMENTS[(idx+k)%MOVEMENTS.length]); }
+  var relHtml = related.map(function(r){ return '<button class="rel" data-rel="'+r.id+'"><div class="relimg"><img src="'+r.img+'" alt="'+r.alt+'"></div><b>'+r.name+'</b></button>'; }).join("");
+  var videoHtml = m.video ? '<a class="videobtn" href="'+m.video.url+'" target="_blank" rel="noopener" aria-label="Watch: '+m.video.label+' on '+m.video.source+' (opens in a new tab)"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .8.9 1.3 1.6.9l8-5.2c.6-.4.6-1.4 0-1.8l-8-5.2c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg></span><span class="vtext"><span class="vlabel">'+m.video.label+'</span><span class="vsource">'+m.video.source+'</span></span></a>' : '';
+  detailView.innerHTML =
+    '<button class="backbtn" id="backBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All movements</button>' +
+    '<div class="dimg"><img src="'+m.img+'" alt="'+m.alt+'"></div>' +
+    '<div class="dhead"><h2>'+m.name+'</h2><p class="aka">'+m.aka+'</p>' +
+    '<div class="cardmeta"><span class="tag dark">'+m.body+'</span><span class="tag">'+m.level+'</span><span class="tag">'+m.works+'</span></div>' +
+    videoHtml + '</div>' +
+    '<div class="section"><h3>How to do it</h3><ol class="steps">'+stepsHtml+'</ol></div>' +
+    '<div class="section"><h3>Check your form</h3>' +
+      '<ul class="checklist">'+checksHtml+'</ul>' +
+    '</div>' +
+    '<div class="section"><h3>Scale it</h3><div class="twocol">' +
+      '<div class="box"><h4>Make it easier</h4><p>'+m.easier+'</p></div>' +
+      '<div class="box"><h4>Make it harder</h4><p>'+m.harder+'</p></div>' +
+    '</div></div>' +
+    '<div class="section"><h3>More movements</h3><div class="related">'+relHtml+'</div></div>';
+
+  browseView.className = "browse hide";
+  detailView.className = "detail show";
+  window.scrollTo(0,0);
+  document.getElementById("backBtn").addEventListener("click", closeDetail);
+  var relBtns = detailView.querySelectorAll("[data-rel]");
+  for(var i=0;i<relBtns.length;i++){ (function(btn){ btn.addEventListener("click", function(){ openDetail(btn.getAttribute("data-rel")); }); })(relBtns[i]); }
+}
+function closeDetail(){
+  detailView.className = "detail";
+  detailView.innerHTML = "";
+  browseView.className = "browse";
+  window.scrollTo(0,0);
+}
+var themeBtn = document.getElementById("themeBtn");
+themeBtn.addEventListener("click", function(){
+  var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+  themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+});
+searchInput.addEventListener("input", function(){
+  query = searchInput.value;
+  clearBtn.className = "clearbtn" + (query ? " show" : "");
+  renderGrid();
+});
+clearBtn.addEventListener("click", function(){
+  searchInput.value = ""; query = ""; clearBtn.className = "clearbtn"; renderGrid(); searchInput.focus();
+});
+bodySelect.addEventListener("change", function(){ bodyFilter = bodySelect.value; renderGrid(); });
+levelSelect.addEventListener("change", function(){ levelFilter = levelSelect.value; renderGrid(); });
+renderGrid();
+</script>
+</body>
+</html>
