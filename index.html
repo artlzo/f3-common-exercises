@@ -76,7 +76,8 @@
   @media(max-width:640px){.banner-desc{display:none}}
   .banner a{display:inline-flex;align-items:center;gap:6px;color:var(--banner-ink);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap;min-height:32px;padding:6px 12px;flex:none}
   .banner a:hover{text-decoration:underline}
-  .banner a .arr{font-weight:400}
+  .banner a .arr{width:15px;height:15px;display:block;flex:none;transition:transform .15s ease-out}
+  .banner a:hover .arr{transform:translateX(2px)}
 
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
 
@@ -204,7 +205,7 @@
   <div class="banner">
     <div class="banner-in">
       <p><b>New here?</b><span class="banner-desc"> F3 is a free, peer led workout group for men. Workouts are outdoors, rain or shine, and always free.</span></p>
-      <a href="https://f3nation.com/" target="_blank" rel="noopener">Visit the site <span class="arr">&rarr;</span></a>
+      <a href="https://f3nation.com/" target="_blank" rel="noopener">Visit the site <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 
