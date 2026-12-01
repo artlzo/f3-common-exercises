@@ -20,9 +20,4 @@ Then open http://localhost:4317.
 - `movements.js`: the movement data (name, steps, form checks, scaling, video)
 - `img/`: one illustration per movement
 
-## Adding a movement
-
-1. Add an illustration to `img/` (black line art on white works best).
-2. Add an entry to `movements.js` with the same fields as the others.
-
 Movement names follow the [F3 Exicon](https://f3nation.com/exicon). Find a workout at [f3nation.com](https://f3nation.com/).
